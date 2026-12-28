@@ -1,0 +1,2273 @@
+{
+ "schema": "blocklog/block@1",
+ "id": "block-01",
+ "name": "Block 1",
+ "weeks": 6,
+ "weekTypes": [
+  "build",
+  "build",
+  "build",
+  "build",
+  "build",
+  "recheck"
+ ],
+ "weekNotes": [
+  "Find your loads. Every set should feel like you had plenty left.",
+  "Add a little.",
+  "More sets for hip thrusts and hip abduction.",
+  "Hard week: most accessories stop 1 rep short.",
+  "Heaviest main lifts, slightly fewer sets.",
+  "Light week. Recheck hip thrust, squat and sumo with one hard set of 5."
+ ],
+ "lifts": {
+  "HT": {
+   "name": "Hip thrust",
+   "ex": "hip_thrust"
+  },
+  "SQ": {
+   "name": "Squat",
+   "ex": "squat"
+  },
+  "SD": {
+   "name": "Sumo deadlift",
+   "ex": "sumo"
+  }
+ },
+ "exercises": {
+  "hip_thrust": {
+   "name": "Barbell hip thrust",
+   "load": "bar",
+   "rest": 180,
+   "step": 5,
+   "perSide": false,
+   "cue": "Chin tucked, ribs down, shins vertical at the top. Pause 1 s at lockout.",
+   "swaps": [
+    "hip_thrust_machine",
+    "smith_hip_thrust"
+   ]
+  },
+  "squat": {
+   "name": "Back squat",
+   "load": "bar",
+   "rest": 150,
+   "step": 5,
+   "perSide": false,
+   "cue": "Sit back, chest up. Stop well short of a grind: this one is for strength, not quad size.",
+   "swaps": [
+    "box_squat",
+    "goblet_squat"
+   ]
+  },
+  "sumo": {
+   "name": "Sumo deadlift",
+   "load": "bar",
+   "rest": 180,
+   "step": 5,
+   "perSide": false,
+   "cue": "Wedge hips in, push the floor apart, lock out with glutes. Reset each rep.",
+   "swaps": [
+    "trap_bar_dl",
+    "kb_sumo"
+   ]
+  },
+  "rdl": {
+   "name": "Romanian deadlift",
+   "load": "bar",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "Push hips back, soft knees, bar on thighs. Stop when hips stop moving back.",
+   "swaps": [
+    "db_rdl",
+    "back_ext_glute"
+   ]
+  },
+  "tbar_row": {
+   "name": "T-bar row",
+   "load": "plates",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "Log plate weight only, not the bar. Chest tall, pull to the lower ribs.",
+   "swaps": [
+    "cs_row",
+    "cable_row"
+   ]
+  },
+  "pullup_assist": {
+   "name": "Assisted pull-up",
+   "load": "assist",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "Log the assistance, so a smaller number is harder. Full hang, chest to bar.",
+   "swaps": [
+    "lat_pulldown",
+    "band_pullup",
+    "pullup"
+   ]
+  },
+  "ohp": {
+   "name": "Barbell overhead press",
+   "load": "bar",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "Squeeze glutes, ribs down, bar over mid-foot. Use a fixed or lighter bar if 45 lb is too heavy for 6 reps.",
+   "swaps": [
+    "db_ohp",
+    "landmine_press"
+   ]
+  },
+  "bench": {
+   "name": "Bench press (optional)",
+   "load": "bar",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "Light and smooth. Skip it whenever you like.",
+   "swaps": [
+    "db_bench",
+    "pushup"
+   ]
+  },
+  "step_up": {
+   "name": "Step-up, glute focus",
+   "load": "db",
+   "rest": 90,
+   "step": 5,
+   "perSide": true,
+   "cue": "Box just below knee height or higher. Lean forward, drive through the heel, no push from the back foot, 3 s down. Weight per hand.",
+   "swaps": [
+    "reverse_lunge",
+    "bss_glute"
+   ]
+  },
+  "seated_curl": {
+   "name": "Seated hamstring curl",
+   "load": "stack",
+   "rest": 75,
+   "step": 5,
+   "perSide": false,
+   "cue": "Lean the torso forward. 2-3 s on the way back up.",
+   "swaps": [
+    "lying_curl",
+    "ball_curl"
+   ]
+  },
+  "kickback": {
+   "name": "Cable kickback",
+   "load": "stack",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "Slight forward lean, kick back and slightly out, no lower back arch.",
+   "swaps": [
+    "kickback_machine",
+    "quad_hip_ext"
+   ]
+  },
+  "abd_machine": {
+   "name": "Hip abduction machine",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "Lean slightly forward. Pause 1 s open, slow return.",
+   "swaps": [
+    "cable_abd",
+    "banded_walk"
+   ]
+  },
+  "cable_abd": {
+   "name": "Standing cable hip abduction",
+   "load": "stack",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "Ankle strap, hips level, toes forward. Leg moves slightly behind you.",
+   "swaps": [
+    "abd_machine",
+    "side_lying_abd"
+   ]
+  },
+  "back_ext_glute": {
+   "name": "45-degree back extension, glute focus",
+   "load": "bodyweight",
+   "rest": 75,
+   "step": 5,
+   "perSide": false,
+   "cue": "Round the upper back, toes out, squeeze glutes at the top. Hold a plate for load.",
+   "swaps": [
+    "reverse_hyper",
+    "cable_pullthrough"
+   ]
+  },
+  "cable_crunch": {
+   "name": "Cable crunch",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "Curl ribs toward hips. Hips stay still.",
+   "swaps": [
+    "machine_crunch",
+    "decline_crunch"
+   ]
+  },
+  "knee_raise": {
+   "name": "Hanging knee raise",
+   "load": "bodyweight",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "Curl the pelvis up at the top, no swinging.",
+   "swaps": [
+    "captains_raise",
+    "reverse_crunch"
+   ]
+  },
+  "hip_thrust_machine": {
+   "name": "Hip thrust machine",
+   "load": "plates",
+   "rest": 150,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "smith_hip_thrust": {
+   "name": "Smith machine hip thrust",
+   "load": "plates",
+   "rest": 150,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "box_squat": {
+   "name": "Box squat",
+   "load": "bar",
+   "rest": 150,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "goblet_squat": {
+   "name": "Goblet squat",
+   "load": "db",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "trap_bar_dl": {
+   "name": "Trap bar deadlift",
+   "load": "bar",
+   "rest": 180,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "kb_sumo": {
+   "name": "Kettlebell sumo deadlift",
+   "load": "db",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "db_rdl": {
+   "name": "Dumbbell Romanian deadlift",
+   "load": "db",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "cs_row": {
+   "name": "Chest-supported row",
+   "load": "plates",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "cable_row": {
+   "name": "Seated cable row",
+   "load": "stack",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "lat_pulldown": {
+   "name": "Lat pulldown",
+   "load": "stack",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "pullup": {
+   "name": "Pull-up",
+   "load": "bodyweight",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "band_pullup": {
+   "name": "Band-assisted pull-up",
+   "load": "bodyweight",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "db_ohp": {
+   "name": "Dumbbell overhead press",
+   "load": "db",
+   "rest": 120,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "landmine_press": {
+   "name": "Landmine press",
+   "load": "plates",
+   "rest": 90,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "db_bench": {
+   "name": "Dumbbell bench press",
+   "load": "db",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "pushup": {
+   "name": "Push-up",
+   "load": "bodyweight",
+   "rest": 90,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "reverse_lunge": {
+   "name": "Reverse lunge, forward lean",
+   "load": "db",
+   "rest": 90,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "bss_glute": {
+   "name": "Bulgarian split squat, glute focus",
+   "load": "db",
+   "rest": 90,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "lying_curl": {
+   "name": "Lying hamstring curl",
+   "load": "stack",
+   "rest": 75,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "ball_curl": {
+   "name": "Swiss ball hamstring curl",
+   "load": "bodyweight",
+   "rest": 75,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "kickback_machine": {
+   "name": "Kickback machine",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "quad_hip_ext": {
+   "name": "Quadruped hip extension",
+   "load": "bodyweight",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "banded_walk": {
+   "name": "Banded lateral walk",
+   "load": "bodyweight",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "side_lying_abd": {
+   "name": "Side-lying hip abduction",
+   "load": "bodyweight",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "reverse_hyper": {
+   "name": "Reverse hyperextension",
+   "load": "plates",
+   "rest": 75,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "cable_pullthrough": {
+   "name": "Cable pull-through",
+   "load": "stack",
+   "rest": 75,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "machine_crunch": {
+   "name": "Machine crunch",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "decline_crunch": {
+   "name": "Decline crunch",
+   "load": "bodyweight",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "captains_raise": {
+   "name": "Captain's chair knee raise",
+   "load": "bodyweight",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "reverse_crunch": {
+   "name": "Reverse crunch",
+   "load": "bodyweight",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "dead_bug": {
+   "name": "Dead bug",
+   "load": "bodyweight",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "pallof": {
+   "name": "Pallof press",
+   "load": "stack",
+   "rest": 45,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "plank": {
+   "name": "Plank (log seconds as reps)",
+   "load": "bodyweight",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "ab_wheel": {
+   "name": "Ab wheel",
+   "load": "bodyweight",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "face_pull": {
+   "name": "Face pull",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "rear_delt": {
+   "name": "Rear delt fly",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "straight_arm_pd": {
+   "name": "Straight-arm pulldown",
+   "load": "stack",
+   "rest": 60,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  },
+  "single_leg_ht": {
+   "name": "Single-leg hip thrust",
+   "load": "bodyweight",
+   "rest": 75,
+   "step": 5,
+   "perSide": true,
+   "cue": "",
+   "swaps": []
+  },
+  "frog_pump": {
+   "name": "Frog pump",
+   "load": "bodyweight",
+   "rest": 45,
+   "step": 5,
+   "perSide": false,
+   "cue": "",
+   "swaps": []
+  }
+ },
+ "days": [
+  {
+   "day": 1,
+   "name": "Heavy hip thrust + row",
+   "optional": false,
+   "slots": [
+    {
+     "id": "d1a",
+     "ex": "hip_thrust",
+     "lift": "HT",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": 6,
+        "rir": 3,
+        "pct": 0.75
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": 6,
+        "rir": 2,
+        "pct": 0.775
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": 5,
+        "rir": 2,
+        "pct": 0.8
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": 5,
+        "rir": 1,
+        "pct": 0.825
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": 4,
+        "rir": 1,
+        "pct": 0.85
+       }
+      ],
+      [
+       {
+        "sets": 1,
+        "reps": 5,
+        "rir": 5,
+        "pct": 0.65,
+        "role": "step"
+       },
+       {
+        "sets": 1,
+        "reps": 3,
+        "rir": 4,
+        "pct": 0.775,
+        "role": "step"
+       },
+       {
+        "sets": 1,
+        "reps": 5,
+        "rir": 1,
+        "pct": 0.835,
+        "role": "top"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d1b",
+     "ex": "rdl",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         10
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         10
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         10
+        ],
+        "rir": 3
+       }
+      ]
+     ],
+     "startHint": 85
+    },
+    {
+     "id": "d1c",
+     "ex": "tbar_row",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d1d",
+     "ex": "abd_machine",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d1e",
+     "ex": "cable_crunch",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "day": 2,
+   "name": "Squat + upper back",
+   "optional": false,
+   "slots": [
+    {
+     "id": "d2a",
+     "ex": "squat",
+     "lift": "SQ",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": 5,
+        "rir": 3,
+        "pct": 0.7
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 5,
+        "rir": 3,
+        "pct": 0.75
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 4,
+        "rir": 3,
+        "pct": 0.775
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 4,
+        "rir": 3,
+        "pct": 0.8
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 3,
+        "rir": 3,
+        "pct": 0.825
+       }
+      ],
+      [
+       {
+        "sets": 1,
+        "reps": 5,
+        "rir": 5,
+        "pct": 0.65,
+        "role": "step"
+       },
+       {
+        "sets": 1,
+        "reps": 3,
+        "rir": 4,
+        "pct": 0.775,
+        "role": "step"
+       },
+       {
+        "sets": 1,
+        "reps": 5,
+        "rir": 1,
+        "pct": 0.835,
+        "role": "top"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d2b",
+     "ex": "pullup_assist",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d2c",
+     "ex": "ohp",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d2d",
+     "ex": "seated_curl",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d2e",
+     "ex": "kickback",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "name": "Sumo + step-ups",
+   "optional": false,
+   "slots": [
+    {
+     "id": "d3a",
+     "ex": "sumo",
+     "lift": "SD",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": 5,
+        "rir": 3,
+        "pct": 0.7
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 5,
+        "rir": 3,
+        "pct": 0.75
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 5,
+        "rir": 3,
+        "pct": 0.775
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 5,
+        "rir": 2,
+        "pct": 0.8
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 3,
+        "rir": 2,
+        "pct": 0.87
+       }
+      ],
+      [
+       {
+        "sets": 1,
+        "reps": 5,
+        "rir": 5,
+        "pct": 0.65,
+        "role": "step"
+       },
+       {
+        "sets": 1,
+        "reps": 3,
+        "rir": 4,
+        "pct": 0.775,
+        "role": "step"
+       },
+       {
+        "sets": 1,
+        "reps": 5,
+        "rir": 1,
+        "pct": 0.835,
+        "role": "top"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d3b",
+     "ex": "step_up",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d3c",
+     "ex": "tbar_row",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d3d",
+     "ex": "abd_machine",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         12,
+         20
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d3e",
+     "ex": "knee_raise",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "name": "Glute volume + hamstrings",
+   "optional": false,
+   "slots": [
+    {
+     "id": "d4a",
+     "ex": "hip_thrust",
+     "lift": "HT",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": 10,
+        "rir": 3,
+        "pct": 0.6
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 10,
+        "rir": 3,
+        "pct": 0.625
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": 10,
+        "rir": 2,
+        "pct": 0.65
+       }
+      ],
+      [
+       {
+        "sets": 4,
+        "reps": 10,
+        "rir": 2,
+        "pct": 0.675
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": 8,
+        "rir": 3,
+        "pct": 0.65
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": 8,
+        "rir": 4,
+        "pct": 0.55
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d4b",
+     "ex": "seated_curl",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d4c",
+     "ex": "pullup_assist",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d4d",
+     "ex": "cable_abd",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d4e",
+     "ex": "bench",
+     "optional": true,
+     "rx": [
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "rir": 3
+       }
+      ]
+     ],
+     "startHint": 50
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "name": "Glutes + abs",
+   "optional": true,
+   "slots": [
+    {
+     "id": "d5a",
+     "ex": "back_ext_glute",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d5b",
+     "ex": "kickback",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d5c",
+     "ex": "abd_machine",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         15,
+         20
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d5d",
+     "ex": "cable_crunch",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    },
+    {
+     "id": "d5e",
+     "ex": "knee_raise",
+     "rx": [
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 3
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 2
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 1
+       }
+      ],
+      [
+       {
+        "sets": 2,
+        "reps": [
+         8,
+         15
+        ],
+        "rir": 3
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

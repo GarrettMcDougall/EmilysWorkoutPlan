@@ -1,0 +1,6 @@
+BUILD_PLAN.md
+*log*.json
+block-backup*.json
+node_modules/
+.DS_Store
+tests/
