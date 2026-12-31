@@ -4,6 +4,8 @@ import { parseText, validateBackup, validateBlock } from './schema.js';
 import { addBlock, load, localDate, replaceState, save, saveSoon, setMax, store } from './store.js';
 import * as F from './files.js';
 import * as Timer from './timer.js';
+import { BADGES, countBadges, newlyWon } from './badges.js';
+import { badgeArt, badgeShadow } from './badge-art.js';
 
 const $ = sel => document.querySelector(sel);
 const app = $('#app');
@@ -137,8 +139,8 @@ function ensureSession() {
   const L = logs();
   const key = E.sessionKey(ui.week, ui.day);
   const now = new Date();
-  if (!L[key]) L[key] = { status: 'active', date: localDate(now), startedAt: now.toISOString(), finishedAt: null, note: '', slots: {}, added: [] };
-  else if (L[key].status === 'skipped') Object.assign(L[key], { status: 'active', date: localDate(now), startedAt: now.toISOString(), finishedAt: null });
+  if (!L[key]) L[key] = { status: 'active', date: localDate(now), startedAt: now.toISOString(), hour: now.getHours(), finishedAt: null, note: '', slots: {}, added: [] };
+  else if (L[key].status === 'skipped') Object.assign(L[key], { status: 'active', date: localDate(now), startedAt: now.toISOString(), hour: now.getHours(), finishedAt: null });
   else return L[key];
   skipOptionalBefore(ui.week);
   return L[key];
@@ -477,6 +479,44 @@ function chartHtml({ id, title, sub, picker = '', points, max }) {
   </section>`;
 }
 
+// ---------- Badges ----------
+
+const progress = (b, c) => (c.goal && !b.once ? `${c.have.toLocaleString('en-US')} of ${c.goal.toLocaleString('en-US')} ${b.unit}` : '');
+
+function badgesView() {
+  const counts = countBadges(S());
+  const won = BADGES.filter(b => counts[b.id].count);
+  const rest = BADGES.filter(b => !counts[b.id].count);
+  const tile = (b, inner) => `<button data-act="badge" data-v="${b.id}">${inner}</button>`;
+  return `<div class="stack"><header><h1>Badges</h1><p class="quiet">${won.length} of ${BADGES.length} won. Tap one to see how to win it.</p></header>
+    ${won.length ? `<div class="badges">${won.map(b => { const n = counts[b.id].count; return tile(b, `${badgeArt(b.id, n)}<strong>${b.name}</strong>${n > 1 ? `<span class="sr">won ${n} times</span>` : ''}`); }).join('')}</div>` : ''}
+    ${rest.length ? `<h2>Still to win</h2><div class="badges">${rest.map(b => tile(b, `${badgeShadow(b.id)}<strong>${b.name}</strong><small>${progress(b, counts[b.id]) || b.tip}</small>`)).join('')}</div>` : ''}
+  </div>`;
+}
+
+function badgeSheet(id) {
+  const b = BADGES.find(x => x.id === id);
+  const c = countBadges(S())[id];
+  const next = progress(b, c);
+  openSheet(`<div class="stack win"><h2 id="sheet-title">${b.name}</h2><div class="medal">${c.count ? badgeArt(id, c.count) : badgeShadow(id)}</div>
+    <p>${b.how}.</p>
+    <p class="quiet">${c.count ? (b.once ? 'You won it!' : `Won ${plural(c.count, 'time')}. You can win it again.`) : 'Not won yet.'}${next ? `<br>${c.count ? 'Next one' : 'So far'}: ${next}` : ''}</p>
+    <button class="primary" data-act="close">Close</button></div>`);
+}
+
+// What a finished workout or a raised max has just won.
+function winHtml(won) {
+  if (!won.length) return '';
+  const title = won.length > 1 ? `You won ${won.length} badges!` : won[0].count > 1 ? 'You won it again!' : 'You won a badge!';
+  const one = won.length === 1;
+  const order = [...won].sort((a, b) => (a.count > 1) - (b.count > 1)); // first wins lead
+  return `<section class="win"><p class="warn">${title}</p><div class="${one ? 'medal' : `medals${won.length > 4 ? ' many' : ''}`}">${order.map(b => `<div>${badgeArt(b.id, b.count)}<h3>${b.name}</h3><p class="small quiet">${one ? `${b.how}.` : b.tip || b.how}</p></div>`).join('')}</div></section>`;
+}
+function celebrate(before) {
+  const won = newlyWon(before, countBadges(S()));
+  if (won.length) openSheet(`<div class="stack"><h2 id="sheet-title" class="sr">Badge won</h2>${winHtml(won)}<button class="primary" data-act="close">Yay!</button></div>`);
+}
+
 // ---------- Files ----------
 
 function filesView() {
@@ -551,10 +591,10 @@ function installView() {
 let gated = false;
 function render() {
   const setup = !gated && (!block() || missingLifts(block()).length > 0);
-  app.innerHTML = gated ? installView() : setup ? setupView() : { train: trainView, trends: trendsView, files: filesView }[ui.tab]();
+  app.innerHTML = gated ? installView() : setup ? setupView() : { train: trainView, trends: trendsView, badges: badgesView, files: filesView }[ui.tab]();
   const tabs = $('#tabs');
   tabs.hidden = gated || setup;
-  tabs.innerHTML = [['train', 'Train'], ['trends', 'Trends'], ['files', 'Files']]
+  tabs.innerHTML = [['train', 'Train'], ['trends', 'Trends'], ['badges', 'Badges'], ['files', 'Files']]
     .map(([k, name]) => `<button data-act="tab" data-v="${k}"${ui.tab === k ? ' aria-current="page"' : ''}>${name}</button>`).join('');
   renderBars();
   renderTimer();
@@ -710,6 +750,7 @@ function finishSheet() {
 
 function finish() {
   const now = ensureSession();
+  const before = countBadges(S());
   now.status = 'done';
   now.finishedAt = new Date().toISOString();
   Timer.stopRest();
@@ -727,6 +768,7 @@ function finish() {
   const extra = ticked - doneCount;
   openSheet(`<div class="inner stack"><p class="quiet">Week ${ui.week}, Day ${ui.day}</p><h2 id="sheet-title" style="font-size:28px">Workout finished</h2>
     <p>${doneCount} of ${need.reduce((n, m) => n + m.total, 0)} sets done${extra ? `, plus ${extra} extra` : ''}.</p>
+    ${winHtml(newlyWon(before, countBadges(S())))}
     ${bests.map(x => `<p><strong>New best:</strong> ${esc(x.name)}, ${esc(x.text)}</p>`).join('')}
     ${recheck ? models.filter(m => m.main).map(m => { const r = E.recheckResult(m.groups, m.log, m.max); return r ? `<h3>${esc(b.lifts[m.slot.lift].name)}</h3>${versusHtml(r)}` : ''; }).join('') : lifts.map(adviceHtml).join('')}
     ${weekDone ? `<p>That is all of Week ${ui.week}. Save a backup in case the phone or the icon is lost.</p><button data-act="backup">Back up everything</button>` : ''}
@@ -737,6 +779,7 @@ function finish() {
 
 const actions = {
   tab(d) { ui.tab = d.v; ui.chart = null; closeSheet(); render(); toTop(); },
+  badge(d) { badgeSheet(d.v); },
   week(d) { ui.week = +d.v; openDay(); render(); },
   day(d) { ui.day = +d.v; openDay(); render(); toTop(); },
   'start-week'(d) { skipOptionalBefore(+d.v); save(); ui.week = +d.v; ui.day = block().days.find(x => !x.optional).day; openDay(); render(); toTop(); },
@@ -829,9 +872,11 @@ const actions = {
   'swap-to'(d) { swapTo(d.card, d.v); },
   raise(d) {
     const a = adviceFor(d.v);
+    const before = countBadges(S());
     if (a?.kind === 'raise') setMax(block().id, d.v, a.to, `Raised after two sessions averaging ${a.avg}`);
     save();
-    adviceDone(d.v, a ? `Max raised to ${a.to} lb.` : '');
+    adviceDone(d.v, a ? `Max raised to ${a.to} lb.` : '', winHtml(newlyWon(before, countBadges(S()))));
+    if (!sheet.open) celebrate(before);
   },
   'not-now'(d) {
     const a = adviceFor(d.v);
@@ -866,10 +911,12 @@ const actions = {
     const bad = fields.some(f => !(num(f.value) >= 20 && num(f.value) <= 2000));
     $('#max-error').hidden = !bad;
     if (bad) return;
+    const before = countBadges(S());
     for (const f of fields) setMax(block().id, f.dataset.max, num(f.value), 'Edited by hand');
     save();
     notice = 'Maxes saved.';
     render();
+    celebrate(before);
   },
   'share-log'() { share(F.logFile(S(), S().blocks[ui.shareBlock] ? ui.shareBlock : block().id), 'log'); },
   backup() { share(F.backupFile(S()), 'backup'); },
@@ -923,10 +970,10 @@ function enterBlock() {
   toTop();
 }
 
-function adviceDone(lift, message) {
+function adviceDone(lift, message, extra = '') {
   if (sheet.open) {
     const box = [...sheet.querySelectorAll('.advice')].find(el => el.querySelector(`[data-v="${CSS.escape(lift)}"]`));
-    if (box) box.innerHTML = `<p>${esc(message)}</p>`;
+    if (box) box.innerHTML = `<p>${esc(message)}</p>${extra}`;
   } else render();
 }
 

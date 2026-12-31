@@ -15,6 +15,8 @@ Logging is turned off in a normal browser tab, because Safari and the home scree
 
 5. At the end of each week, tap **Back up everything** and save the file to iCloud Drive. Deleting the icon deletes the data.
 
+The **Badges** tab is worked out from the log, so there is nothing extra to save or back up. The rules are in `js/badges.js` and the drawings in `js/badge-art.js`.
+
 ## After the last week
 
 6. Tap **Share block log** and send the file to whoever writes the next block. Upload it to Claude, ask for the next block, and send back the file you get. Then tap **Load a new block** in the app. A new block never needs a code change.

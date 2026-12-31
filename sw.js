@@ -1,5 +1,5 @@
 // Raise this number before every push, or phones will keep the old version.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 const PREFIX = 'blocklog-';
 const CACHE = PREFIX + VERSION;
@@ -8,6 +8,8 @@ const FILES = [
   './index.html',
   './app.css',
   './manifest.webmanifest',
+  './js/badge-art.js',
+  './js/badges.js',
   './js/engine.js',
   './js/files.js',
   './js/schema.js',
