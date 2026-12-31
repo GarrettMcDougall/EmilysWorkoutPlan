@@ -200,6 +200,26 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .versus div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
 
+/* ---------- badges ---------- */
+
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+.badges button { padding: 0 0 4px; border: 0; border-radius: 14px; background: none; font-weight: 400; display: flex; flex-direction: column; align-items: center; }
+.badges button:active { background: var(--blush); }
+.badges svg, .medal svg, .medals svg { display: block; width: 100%; height: auto; overflow: visible; }
+.badges strong { font: 700 15px/1.2 var(--display); margin-top: 5px; }
+.badges small { font-size: 13px; line-height: 1.25; color: var(--plum); margin-top: 2px; }
+.shadow { display: block; position: relative; width: 100%; }
+.shadow svg + svg { position: absolute; inset: 0; filter: brightness(0); opacity: .13; }
+.tally { font-family: var(--display); font-weight: 800; font-variant-numeric: lining-nums; }
+.win { text-align: center; }
+.medal { width: min(230px, 100%); margin: 6px auto; }
+.medals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; margin: 8px 0; }
+.medals.many { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+.many h3 { font-size: 14px; }
+.many p { font-size: 12px; line-height: 1.25; }
+.medal h3, .medals h3 { margin: 6px 0 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------- trends ---------- */
 
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
